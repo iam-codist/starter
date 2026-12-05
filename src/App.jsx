@@ -5,6 +5,8 @@ import Footer from "./components/Footer";
 import StudentProfile from "./components/StudentProfile";
 import StudentForm from "./components/StudentForm";
 import StudentStats from "./components/StudentStats";
+import Props from "./components/Props";
+import AttendanceTimer from "./components/AttendanceTimer";
 
 const initialStudents = [
   {
@@ -220,6 +222,9 @@ function App() {
             ))}
           </div>
         )}
+        <Props name="Arun" age={20} />
+        <Props name="Babu" age={22} />
+        <AttendanceTimer />
       </main>
 
       <Footer />
