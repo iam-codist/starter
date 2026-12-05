@@ -2,13 +2,8 @@ import { useState } from "react";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import StudentProfile from "./components/StudentProfile";
-import StudentForm from "./components/StudentForm";
-import StudentStats from "./components/StudentStats";
-import Props from "./components/Props";
-import AttendanceTimer from "./components/AttendanceTimer";
-import WindowSizeDemo from "./components/WindowSizeDemo";
-import ClassLifecycleDemo from "./ClassLifecycleDemo";
+import FunctionLifecycleDemo from "./components/FunctionLifecycleDemo";
+import UserDirectory from "./components/UserDirectory";
 
 const initialStudents = [
   {
@@ -140,95 +135,8 @@ function App() {
       <Header />
 
       <main className="max-w-7xl w-full mx-auto p-6 space-y-6 flex-1">
-        {/* Statistics */}
-
-        <StudentStats students={students} />
-
-        {/* Search and filters */}
-
-        <div className="flex flex-col md:flex-row gap-3">
-          <input
-            type="text"
-            aria-label="Search students"
-            placeholder="Search students..."
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            className="flex-1 border border-slate-300 bg-white rounded-lg p-3"
-          />
-
-          <select
-            aria-label="Filter by department"
-            value={departmentFilter}
-            onChange={(event) => setDepartmentFilter(event.target.value)}
-            className="border border-slate-300 bg-white rounded-lg p-3"
-          >
-            <option value="ALL">All Departments</option>
-            <option value="CSE">CSE</option>
-            <option value="ECE">ECE</option>
-            <option value="IT">IT</option>
-            <option value="BME">Biomedical</option>
-            <option value="MECH">Mechanical</option>
-          </select>
-
-          <button
-            onClick={openAddForm}
-            className="bg-blue-600 text-white px-5 py-3 rounded-lg"
-          >
-            + Add Student
-          </button>
-
-          <button
-            onClick={resetDashboard}
-            className="bg-slate-200 px-5 py-3 rounded-lg"
-          >
-            Reset
-          </button>
-        </div>
-
-        {/* Conditional form rendering */}
-
-        {showForm && (
-          <StudentForm
-            key={editingStudent?.rollNumber ?? "new"}
-            student={editingStudent}
-            students={students}
-            onSave={saveStudent}
-            onCancel={closeForm}
-          />
-        )}
-
-        {/* Student list */}
-
-        <div className="flex justify-between items-center">
-          <h2 className="text-xl font-bold">Student Profiles</h2>
-
-          <p className="text-sm text-slate-500">
-            Showing {filteredStudents.length} of {students.length}
-          </p>
-        </div>
-
-        {filteredStudents.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-500">
-            No students found.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredStudents.map((student) => (
-              <StudentProfile
-                key={student.rollNumber}
-                student={student}
-                onUpdate={updateStudent}
-                onEdit={openEditForm}
-                onDelete={deleteStudent}
-              />
-            ))}
-          </div>
-        )}
-        <Props name="Arun" age={20} />
-        <Props name="Babu" age={22} />
-        <AttendanceTimer />
-        <WindowSizeDemo />
-        <ClassLifecycleDemo />
+        <FunctionLifecycleDemo />
+        <UserDirectory />
       </main>
 
       <Footer />
