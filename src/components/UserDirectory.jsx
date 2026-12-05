@@ -18,56 +18,73 @@ export default function UserDirectory() {
   const selected = profileResult?.userId === userId ? profileResult : null;
   const user = selected?.user;
 
-  // Fetch the dropdown options on mount.
-  useEffect(() => {
-    async function loadUsers() {
-      try {
-        const response = await fetch(`${API_URL}/users`);
-        const users = await readJson(response);
-        setDirectory({ users });
-      } catch (error) {
-        setDirectory({ error: error.message });
-      }
-    }
-
-    loadUsers();
-  }, []);
-
   // Fetch the selected profile when userId changes without abort controller.
-
 //   useEffect(() => {
-//     if (!userId) return;
+//     let ignore = false;
 
-//     fetch(`${API_URL}/users/${userId}`)
-//       .then(readJson)
-//       .then((user) => setProfileResult({ userId, user }))
-//       .catch((error) => setProfileResult({ userId, error: error.message }));
+//     async function loadUsers() {
+//       try {
+//         const response = await fetch(`${API_URL}/users`);
+//         const users = await readJson(response);
+
+//         if (!ignore) setDirectory({ users });
+//       } catch (error) {
+//         if (!ignore) setDirectory({ error: error.message });
+//       }
+//     }
+
+//     loadUsers();
+
+//     if (userId) {
+//       fetch(`${API_URL}/users/${userId}`)
+//         .then(readJson)
+//         .then((user) => {
+//           if (!ignore) setProfileResult({ userId, user });
+//         })
+//         .catch((error) => {
+//           if (!ignore) setProfileResult({ userId, error: error.message });
+//         });
+//     }
+
+//     return () => {
+//       ignore = true;
+//     };
 //   }, [userId]);
 
   // Fetch the selected profile when userId changes with abort controller.
   useEffect(() => {
-    if (!userId) return;
-
     const controller = new AbortController();
+    const { signal } = controller;
+
+    async function loadUsers() {
+      try {
+        const response = await fetch(`${API_URL}/users`, { signal });
+        const users = await readJson(response);
+
+        if (!signal.aborted) setDirectory({ users });
+      } catch (error) {
+        if (!signal.aborted) setDirectory({ error: error.message });
+      }
+    }
 
     async function loadProfile() {
       try {
-        const response = await fetch(`${API_URL}/users/${userId}`, {
-          signal: controller.signal,
-        });
+        const response = await fetch(`${API_URL}/users/${userId}`, { signal });
         const user = await readJson(response);
 
-        if (!controller.signal.aborted) {
-          setProfileResult({ userId, user });
-        }
+        if (!signal.aborted) setProfileResult({ userId, user });
       } catch (error) {
-        if (!controller.signal.aborted) {
+        if (!signal.aborted) {
           setProfileResult({ userId, error: error.message });
         }
       }
     }
 
-    loadProfile();
+    loadUsers();
+
+    if (userId) {
+      loadProfile();
+    }
 
     return () => controller.abort();
   }, [userId]);
