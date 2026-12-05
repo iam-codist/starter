@@ -33,7 +33,18 @@ export default function UserDirectory() {
     loadUsers();
   }, []);
 
-  // Fetch the selected profile when userId changes.
+  // Fetch the selected profile when userId changes without abort controller.
+
+//   useEffect(() => {
+//     if (!userId) return;
+
+//     fetch(`${API_URL}/users/${userId}`)
+//       .then(readJson)
+//       .then((user) => setProfileResult({ userId, user }))
+//       .catch((error) => setProfileResult({ userId, error: error.message }));
+//   }, [userId]);
+
+  // Fetch the selected profile when userId changes with abort controller.
   useEffect(() => {
     if (!userId) return;
 
@@ -80,7 +91,9 @@ export default function UserDirectory() {
           disabled={users.length === 0}
           className="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
         >
-          <option value="">{directory ? "Choose a user" : "Loading users…"}</option>
+          <option value="">
+            {directory ? "Choose a user" : "Loading users…"}
+          </option>
           {users.map((user) => (
             <option key={user.id} value={user.id}>
               {user.name}
@@ -90,7 +103,10 @@ export default function UserDirectory() {
       </label>
 
       {directory?.error && (
-        <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-800">
+        <p
+          role="alert"
+          className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-800"
+        >
           Could not load users. {directory.error}
         </p>
       )}
@@ -98,23 +114,34 @@ export default function UserDirectory() {
         <p className="mt-4 text-sm text-slate-600">No users found.</p>
       )}
       {userId && !selected && (
-        <p role="status" className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
+        <p
+          role="status"
+          className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600"
+        >
           Loading profile…
         </p>
       )}
       {selected?.error && (
-        <p role="alert" className="mt-5 rounded-xl bg-red-50 p-3 text-sm text-red-800">
+        <p
+          role="alert"
+          className="mt-5 rounded-xl bg-red-50 p-3 text-sm text-red-800"
+        >
           Could not load the profile. {selected.error}
         </p>
       )}
       {user && (
         <div className="mt-5 flex items-center gap-4 rounded-xl border border-indigo-100 bg-indigo-50 p-4">
-          <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-indigo-100 text-lg font-semibold text-indigo-800">
+          <span
+            aria-hidden="true"
+            className="grid size-12 shrink-0 place-items-center rounded-full bg-indigo-100 text-lg font-semibold text-indigo-800"
+          >
             {user.name.charAt(0)}
           </span>
           <div className="min-w-0">
             <h3 className="font-semibold text-slate-900">{user.name}</h3>
-            <p className="mt-1 break-all text-sm text-slate-700">{user.email}</p>
+            <p className="mt-1 break-all text-sm text-slate-700">
+              {user.email}
+            </p>
           </div>
         </div>
       )}
