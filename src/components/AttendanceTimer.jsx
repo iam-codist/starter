@@ -11,7 +11,7 @@ function AttendanceTimer() {
   }
   function handlePrimaryClick() {
     if (isActive) {
-      setIsRunning((running) => !running);
+      setIsRunning((running) => !running); // If is running is false, it will return true, and if it is true, it will return false
       return;
     }
     setSeconds(0);

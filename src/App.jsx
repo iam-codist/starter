@@ -7,6 +7,8 @@ import StudentForm from "./components/StudentForm";
 import StudentStats from "./components/StudentStats";
 import Props from "./components/Props";
 import AttendanceTimer from "./components/AttendanceTimer";
+import WindowSizeDemo from "./components/WindowSizeDemo";
+import ClassLifecycleDemo from "./ClassLifecycleDemo";
 
 const initialStudents = [
   {
@@ -225,6 +227,8 @@ function App() {
         <Props name="Arun" age={20} />
         <Props name="Babu" age={22} />
         <AttendanceTimer />
+        <WindowSizeDemo />
+        <ClassLifecycleDemo />
       </main>
 
       <Footer />
